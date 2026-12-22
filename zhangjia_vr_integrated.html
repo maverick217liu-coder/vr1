@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7f4" />
+  <title>臺中張家祖廟｜VR 線上導覽</title>
+  <style>
+    :root {
+      --ink: #26352f;
+      --muted: #68766f;
+      --green: #617c6c;
+      --green-dark: #405b4b;
+      --paper: #f5f7f4;
+      --white: #ffffff;
+      --line: #e2e9e2;
+      --sand: #eee9df;
+      --shadow: 0 14px 38px rgba(36, 57, 44, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.75;
+    }
+    .page-wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 24px 0 18px; }
+    .brandline { display: flex; align-items: center; gap: 10px; color: var(--green-dark); font-size: 13px; letter-spacing: .16em; font-weight: 700; }
+    .brand-mark { width: 9px; height: 9px; border-radius: 50%; background: #a98758; box-shadow: 0 0 0 5px rgba(169,135,88,.13); }
+    .hero {
+      position: relative;
+      min-height: 370px;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      border-radius: 22px;
+      background: #465b4c;
+      box-shadow: var(--shadow);
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,35,27,.76), rgba(20,35,27,.28) 66%, rgba(20,35,27,.08)); }
+    .hero-content { position: relative; z-index: 1; color: white; padding: clamp(26px, 5vw, 58px); max-width: 720px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid rgba(255,255,255,.48); border-radius: 99px; background: rgba(255,255,255,.12); font-size: 12px; letter-spacing: .12em; }
+    h1 { margin: 16px 0 8px; font-size: clamp(32px, 5vw, 54px); line-height: 1.2; letter-spacing: .04em; }
+    .hero-sub { margin: 0; color: rgba(255,255,255,.88); font-size: clamp(14px, 2vw, 17px); }
+    .intro { display: grid; grid-template-columns: 1.3fr .7fr; gap: 26px; margin: 28px 0 54px; align-items: stretch; }
+    .intro-copy, .info-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; box-shadow: 0 7px 24px rgba(36,57,44,.035); }
+    .section-kicker { margin: 0 0 7px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    h2 { margin: 0 0 13px; font-size: clamp(22px, 3vw, 29px); line-height: 1.35; }
+    .intro-copy p:last-child { margin-bottom: 0; color: #526159; }
+    .info-card { background: #edf2ed; display: flex; flex-direction: column; justify-content: center; }
+    .info-row { padding: 9px 0; border-bottom: 1px solid #dce5dc; }
+    .info-row:last-child { border-bottom: 0; }
+    .info-label { display: block; color: var(--muted); font-size: 12px; }
+    .info-value { display: block; color: var(--ink); font-size: 14px; font-weight: 650; }
+    .tour-heading { margin: 0 0 16px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+    .tour-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tour-block { margin: 0 0 44px; }
+    .tour-label { display: flex; align-items: center; gap: 13px; margin-bottom: 13px; }
+    .tour-number { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; color: white; background: var(--green); font-size: 14px; font-weight: 800; }
+    .tour-label h3 { margin: 0; font-size: 20px; }
+    .tour-label span { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+    .viewer-shell { overflow: hidden; border: 1px solid #dce4dc; border-radius: 17px; background: #e8ede8; box-shadow: var(--shadow); }
+    .viewer-shell iframe { display: block; width: 100%; height: min(76vh, 820px); min-height: 520px; border: 0; background: #e8ede8; }
+    .viewer-note { padding: 10px 15px; color: var(--muted); background: #fff; border-top: 1px solid var(--line); font-size: 12px; }
+    .end-note { margin: 8px 0 54px; padding: 22px 25px; border-radius: 16px; background: var(--sand); color: #5f6259; font-size: 14px; }
+    footer { padding: 24px 0 34px; border-top: 1px solid var(--line); color: #7b8780; font-size: 12px; text-align: center; }
+    a { color: var(--green-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @media (max-width: 720px) {
+      .page-wrap { width: min(100% - 24px, 600px); }
+      header { padding-top: 17px; }
+      .hero { min-height: 330px; border-radius: 16px; }
+      .hero img { object-position: center; }
+      .intro { grid-template-columns: 1fr; gap: 12px; margin: 16px 0 40px; }
+      .intro-copy, .info-card { padding: 21px; border-radius: 15px; }
+      .tour-heading { display: block; }
+      .tour-heading p { margin-top: 5px; }
+      .viewer-shell { border-radius: 13px; }
+      .viewer-shell iframe { height: 72vh; min-height: 470px; }
+      .tour-block { margin-bottom: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-wrap">
+    <div class="brandline"><span class="brand-mark"></span> TAICHUNG CULTURAL HERITAGE · VR TOUR</div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero" aria-label="張家祖廟主視覺">
+      <img src="https://www.tchac.taichung.gov.tw/uploads/tchac/Information/large/ec26a21a-3659-40b5-81ef-96e05c8dc3e3.jpg" alt="臺中張家祖廟外觀與前方半月池" />
+      <div class="hero-content">
+        <span class="eyebrow">臺中市定古蹟 · 線上導覽</span>
+        <h1>臺中張家祖廟</h1>
+        <p class="hero-sub">走進百年祠堂，從建築細節認識地方歷史與家族文化。</p>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <article class="intro-copy">
+        <p class="section-kicker">ABOUT THE HERITAGE</p>
+        <h2 id="intro-title">認識張家祖廟</h2>
+        <p>張家祖廟位於臺中市西屯區協和里，興建於日治時期明治37年（1904年），是張氏家族祭祀祖先的祠堂。祖廟坐西朝東，採兩進、兩廊與四護龍的四合院格局，前方設有寬廣前埕及半月池。紅磚牆、木窗與燕尾屋脊等細節，呈現傳統祠堂建築之美，也承載臺中地方發展與家族記憶。</p>
+        <p style="margin:12px 0 0;font-size:12px;color:#829087;">簡介資料來源：臺中市文化資產處</p>
+      </article>
+      <aside class="info-card" aria-label="景點資訊">
+        <div class="info-row"><span class="info-label">文化資產身分</span><span class="info-value">臺中市定古蹟・祠堂</span></div>
+        <div class="info-row"><span class="info-label">興建年代</span><span class="info-value">日治時期・1904 年</span></div>
+        <div class="info-row"><span class="info-label">地址</span><span class="info-value">臺中市西屯區安和路 111 號</span></div>
+        <div class="info-row"><span class="info-label">參考資料</span><span class="info-value"><a href="https://www.tchac.taichung.gov.tw/attractioninfo?pid=17&uid=69" target="_blank" rel="noopener">臺中市文化資產處官方介紹 ↗</a></span></div>
+      </aside>
+    </section>
+
+    <section aria-labelledby="tour-title">
+      <div class="tour-heading">
+        <div>
+          <p class="section-kicker">VIRTUAL EXPERIENCE</p>
+          <h2 id="tour-title">線上 VR 導覽</h2>
+        </div>
+        <p>依序向下瀏覽，直接在頁面中體驗兩種導覽。</p>
+      </div>
+
+      <section class="tour-block" aria-labelledby="multi-title">
+        <div class="tour-label">
+          <div class="tour-number">01</div>
+          <div><h3 id="multi-title">多場景導覽</h3><span>在不同空間之間移動，探索祖廟各處場景</span></div>
+        </div>
+        <div class="viewer-shell">
+          <iframe src="https://maverick217liu-coder.github.io/vr2/tour" title="張家祖廟多場景 VR 導覽" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+          <div class="viewer-note">操作提示：可依原 VR 畫面中的導覽提示操作，並使用滑鼠拖曳或觸控旋轉視角。</div>
+        </div>
+      </section>
+
+      <section class="tour-block" aria-labelledby="single-title">
+        <div class="tour-label">
+          <div class="tour-number">02</div>
+          <div><h3 id="single-title">單場景導覽</h3><span>停留在單一空間，細看周遭環境與建築細節</span></div>
+        </div>
+        <div class="viewer-shell">
+          <iframe src="https://maverick217liu-coder.github.io/vr1/" title="張家祖廟單場景 VR 導覽" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+          <div class="viewer-note">操作提示：可拖曳畫面調整觀看方向；若使用手機，請直接以手指滑動畫面。</div>
+        </div>
+      </section>
+    </section>
+
+    <div class="end-note">透過多場景與單場景兩種方式，從不同角度認識張家祖廟的空間樣貌與傳統建築特色。建議使用較新的瀏覽器，並在穩定的網路環境下觀看。</div>
+  </main>
+
+  <footer>臺中張家祖廟｜VR 線上導覽整合頁</footer>
+</body>
+</html>
