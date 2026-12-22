@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>張家祖廟 VR 單場景導覽</title>
+
+    <!-- Pannellum CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"/>
+
+    <!-- Pannellum JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js">
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f6f2;
+            font-family: "Noto Sans TC", sans-serif;
+        }
+
+        .vr-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .vr-title {
+            margin: 0 0 16px;
+            color: #344b40;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        #panorama {
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* 手機版設定 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .vr-container {
+                padding: 12px;
+                border-radius: 12px;
+            }
+
+            .vr-title {
+                font-size: 20px;
+            }
+
+            #panorama {
+                padding-bottom: 75%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="vr-container">
+
+        <h2 class="vr-title">張家祖廟｜單場景 VR 導覽</h2>
+
+        <div id="panorama"></div>
+
+    </div>
+
+    <script>
+        // 建立 VR 全景導覽
+        const viewer = pannellum.viewer('panorama', {
+            "type": "equirectangular",
+
+            "panorama": "https://maverick217liu-coder.github.io/vr1/%E5%85%A5%E5%8F%A3.jpg",
+
+            "autoLoad": true,
+
+            "showZoomCtrl": true,
+            "showFullscreenCtrl": true
+        });
+
+        // 當瀏覽器視窗大小改變時，重新調整 VR 畫面
+        window.addEventListener('resize', function() {
+            viewer.resize();
+        });
+    </script>
+
+</body>
+</html>
